@@ -1,0 +1,21 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h2>Repas recommandés</h2>
+
+<div class="row">
+    {% for r in repas %}
+        <div class="col-md-4 mb-3">
+            <div class="card">
+                <div class="card-body">
+                    <h5>{{ r.nom }}</h5>
+                    <p>{{ r.description }}</p>
+                    <p>
+                        <strong>{{ r.calories }} kcal</strong> – {{ r.type }}
+                    </p>
+                </div>
+            </div>
+        </div>
+    {% endfor %}
+</div>
+{% endblock %}

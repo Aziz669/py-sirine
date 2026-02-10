@@ -1,0 +1,61 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h2>Exercices pour : {{ bodyPart|capitalize }}</h2>
+
+{% if exercises is empty %}
+    <p>Aucun exercice trouvé.</p>
+{% else %}
+    <div class="row">
+        {% for ex in exercises %}
+            <div class="col-md-4 mb-3">
+                <div class="card">
+                    <div class="card-body">
+                        <h5>{{ ex.name }}</h5>
+
+                        <p>
+                            <strong>Muscles ciblés :</strong>
+                            {{ ex.targetMuscles|join(', ') }}
+                        </p>
+
+                        <p>
+                            <strong>Équipements :</strong>
+                            {{ ex.equipments|join(', ') }}
+                        </p>
+
+                        {% if ex.gifUrl %}
+                            <img src="{{ ex.gifUrl }}" class="img-fluid">
+                        {% endif %}
+
+                        <details>
+                            <summary>Instructions</summary>
+                            <ol>
+                                {% for step in ex.instructions %}
+                                    <li>{{ step }}</li>
+                                {% endfor %}
+                            </ol>
+                        </details>
+                    </div>
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+
+    {# ✅ PAGINATION À L’INTÉRIEUR DU BLOCK #}
+    <div class="mt-4 d-flex justify-content-between">
+        {% if metadata.previousPage %}
+            <a class="btn btn-secondary"
+               href="{{ path('exercises', { bodyPart: bodyPart }) }}?page={{ page - 1 }}">
+                ⬅ Précédent
+            </a>
+        {% endif %}
+
+        {% if metadata.nextPage %}
+            <a class="btn btn-secondary"
+               href="{{ path('exercises', { bodyPart: bodyPart }) }}?page={{ page + 1 }}">
+                Suivant ➡
+            </a>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}

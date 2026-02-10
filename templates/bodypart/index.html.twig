@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h2>Choisir une partie du corps</h2>
+
+<form onsubmit="goToExercises(event)">
+    <select id="bodyPartSelect" class="form-select mb-3">
+        {% for part in bodyParts %}
+            <option value="{{ part }}">{{ part|capitalize }}</option>
+        {% endfor %}
+    </select>
+
+    <button class="btn btn-primary">Voir exercices</button>
+</form>
+
+<script>
+function goToExercises(event) {
+    event.preventDefault();
+    const part = document.getElementById('bodyPartSelect').value;
+    window.location.href = '/exercises/' + encodeURIComponent(part);
+}
+</script>
+{% endblock %}

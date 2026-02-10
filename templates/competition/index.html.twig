@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+<h2>Compétitions sportives</h2>
+
+<ul class="list-group">
+    {% for c in competitions %}
+        <li class="list-group-item">
+            <h5>{{ c.nom }}</h5>
+            <p>{{ c.description }}</p>
+            <small>
+                📍 {{ c.lieu }} |
+                📅 {{ c.date|date('d/m/Y') }}
+            </small>
+        </li>
+    {% endfor %}
+</ul>
+{% endblock %}
